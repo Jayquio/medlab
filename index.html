@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedLab Inventory System - JMCFI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .login-icon {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+        }
+
+        .login-icon i {
+            color: white;
+            font-size: 40px;
+        }
+
+        .login-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.5);
+        }
+
+        .demo-credentials {
+            margin-top: 20px;
+            padding: 16px;
+            background: #f0f4ff;
+            border: 1px solid #d0e0ff;
+            border-radius: 12px;
+        }
+
+        .demo-credentials p {
+            font-size: 12px;
+            color: #667eea;
+            margin-bottom: 4px;
+        }
+
+        .demo-credentials p:first-child {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .app-container {
+            display: none;
+            background: #f5f7fa;
+            min-height: 100vh;
+        }
+
+        .app-container.active {
+            display: block;
+        }
+
+        .header {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-bottom: 4px solid #667eea;
+            padding: 20px 30px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .logo i {
+            color: white;
+            font-size: 24px;
+        }
+
+        .logo-text h1 {
+            font-size: 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: #666;
+            margin: 2px 0 0 0;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-info p {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin: 0;
+        }
+
+        .user-info span {
+            font-size: 12px;
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+        }
+
+        .navigation {
+            background: white;
+            border-bottom: 2px solid #e0e0e0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+        }
+
+        .nav-btn {
+            padding: 16px 24px;
+            background: none;
+            border: none;
+            border-bottom: 4px solid transparent;
+            color: #666;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            background: #f5f7fa;
+            color: #333;
+        }
+
+        .nav-btn.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .page-title h2 {
+            font-size: 32px;
+            color: #333;
+            margin: 0 0 5px 0;
+        }
+
+        .page-title p {
+            color: #666;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .stat-card.blue {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+        }
+
+        .stat-card.green {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+        .stat-card.purple {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: white;
+        }
+
+        .stat-card.orange {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .stat-icon {
+            font-size: 32px;
+            opacity: 0.8;
+        }
+
+        .stat-value {
+            font-size: 40px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-title h3 {
+            font-size: 20px;
+            color: #333;
+            margin: 0;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .search-input-group {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-input-group i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        .search-input-group input {
+            width: 100%;
+            padding: 12px 16px 12px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 14px;
+        }
+
+        .search-input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        thead th {
+            padding: 16px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #e0e0e0;
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f0f4ff;
+        }
+
+        tbody td {
+            padding: 16px;
+            font-size: 14px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-available {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-in-use {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-maintenance {
+            background: #fed7aa;
+            color: #92400e;
+        }
+
+        .badge-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-approved {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-returned {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+        /* added styles for additional statuses */
+        .badge-rejected {
+            background: #fee2e2;
+            color: #7f1d1d;
+        }
+        .badge-borrowed {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .action-btn.edit {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .action-btn.delete {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .action-btn.approve {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .action-btn.reject {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 24px;
+            border-bottom: 2px solid #667eea;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%);
+        }
+
+        .modal-header h3 {
+            font-size: 24px;
+            color: #333;
+            margin: 0;
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .modal-footer {
+            padding: 20px 24px;
+            border-top: 2px solid #e0e0e0;
+            background: #f5f7fa;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #333;
+            border: 2px solid #e0e0e0;
+        }
+
+        .request-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            transition: all 0.3s;
+        }
+
+        .request-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .request-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .request-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .request-details {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .alert-box {
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 2px solid #10b981;
+        }
+
+        .alert-warning {
+            background: #fef3c7;
+            color: #92400e;
+            border: 2px solid #f59e0b;
+        }
+
+        .alert-info {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 2px solid #3b82f6;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-container">
+        <div class="login-box">
+            <div class="login-icon">
+                <i class="fas fa-microscope"></i>
+            </div>
+            <h1 class="login-title">MedLab Inventory</h1>
+            <p class="login-subtitle">Medical Laboratory Instruments<br>Jose Maria College Foundation, Inc.</p>
+            
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" placeholder="Enter your username" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="login-btn">Sign In</button>
+            </form>
+
+            <div class="demo-credentials">
+                <p><strong>Demo Credentials:</strong></p>
+                <p>Admin: admin / admin</p>
+                <p>Staff: staff / staff</p>
+                <p>Student: student / student</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="appContainer" class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>MedLab Inventory System</h1>
+                        <p>Jose Maria College Foundation, Inc.</p>
+                    </div>
+                </div>
+                <div class="user-section">
+                    <div class="user-info">
+                        <p id="userName">User</p>
+                        <span id="userRole">Role</span>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="navigation">
+            <div class="nav-content" id="navContent">
+                <!-- Navigation buttons will be dynamically loaded based on user role -->
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Content will be dynamically loaded based on active tab and user role -->
+        </main>
+    </div>
+
+    <!-- Add/Edit Instrument Modal -->
+    <div id="instrumentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add New Instrument</h3>
+            </div>
+            <div class="modal-body">
+                <form id="instrumentForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Instrument Name *</label>
+                            <input type="text" id="instName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Category *</label>
+                            <input type="text" id="instCategory" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Total Quantity</label>
+                            <input type="number" id="instQuantity" min="0" value="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Available</label>
+                            <input type="number" id="instAvailable" min="0" value="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select id="instStatus">
+                                <option>Available</option>
+                                <option>In-Use</option>
+                                <option>Under Maintenance</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Condition</label>
+                            <select id="instCondition">
+                                <option>Excellent</option>
+                                <option>Good</option>
+                                <option>Fair</option>
+                                <option>Needs Repair</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input type="text" id="instLocation">
+                        </div>
+                        <div class="form-group">
+                            <label>Last Maintenance</label>
+                            <input type="date" id="instLastMaintenance">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('instrumentModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveInstrument()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Request Instrument Modal (Student) -->
+    <div id="requestModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Request Instrument</h3>
+            </div>
+            <div class="modal-body">
+                <form id="requestForm">
+                    <div class="form-group">
+                        <label>Select Instrument *</label>
+                        <select id="reqInstrument" required>
+                            <option value="">-- Choose an instrument --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Purpose *</label>
+                        <textarea id="reqPurpose" rows="3" style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 12px;" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Expected Return Date *</label>
+                        <input type="date" id="reqReturnDate" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('requestModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="submitRequest()">Submit Request</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global Variables
+        let currentUser = null;
+        let currentEditId = null;
+        let instruments = [
+            { id: 1, name: 'Microscope Olympus CX23', category: 'Microscopy', quantity: 5, available: 3, status: 'Available', condition: 'Good', location: 'Lab Room A', lastMaintenance: '2024-10-15' },
+            { id: 2, name: 'Centrifuge Machine', category: 'Sample Processing', quantity: 3, available: 2, status: 'Available', condition: 'Good', location: 'Lab Room B', lastMaintenance: '2024-09-20' },
+            { id: 3, name: 'Hemocytometer', category: 'Cell Counting', quantity: 10, available: 8, status: 'Available', condition: 'Excellent', location: 'Lab Room A', lastMaintenance: '2024-10-01' },
+            { id: 4, name: 'pH Meter', category: 'Measurement', quantity: 4, available: 0, status: 'In-Use', condition: 'Fair', location: 'Lab Room C', lastMaintenance: '2024-08-15' },
+            { id: 5, name: 'Spectrophotometer', category: 'Analysis', quantity: 2, available: 1, status: 'Under Maintenance', condition: 'Needs Repair', location: 'Lab Room B', lastMaintenance: '2024-07-10' }
+        ];
+
+        let requests = [
+            { id: 1, studentName: 'John Dela Cruz', studentId: '2021-12345', instrument: 'Microscope Olympus CX23', purpose: 'Cell study experiment', requestDate: '2024-11-01', returnDate: '2024-11-05', status: 'Pending' },
+            { id: 2, studentName: 'Maria Santos', studentId: '2021-12346', instrument: 'Centrifuge Machine', purpose: 'Blood sample separation', requestDate: '2024-10-30', returnDate: '2024-11-03', status: 'Approved' },
+            { id: 3, studentName: 'Jose Reyes', studentId: '2021-12347', instrument: 'Hemocytometer', purpose: 'Cell counting lab', requestDate: '2024-10-28', returnDate: '2024-11-01', status: 'Returned' }
+        ];
+
+        let maintenanceRecords = [
+            { id: 1, instrumentId: 1, date: '2024-10-15', type: 'Routine Maintenance', technician: 'John Doe', notes: 'Cleaned and calibrated', status: 'Completed' },
+            { id: 2, instrumentId: 2, date: '2024-09-20', type: 'Calibration', technician: 'Jane Smith', notes: 'Speed calibration completed', status: 'Completed' },
+            { id: 3, instrumentId: 5, date: '2024-07-10', type: 'Repair', technician: 'Mike Johnson', notes: 'Replaced lamp unit', status: 'In Progress' }
+        ];
+
+        // Login Function
+        function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (username === 'admin' && password === 'admin') {
+                currentUser = { name: 'Admin User', role: 'Administrator', type: 'admin' };
+            } else if (username === 'staff' && password === 'staff') {
+                currentUser = { name: 'Lab Staff', role: 'Laboratory Staff', type: 'staff' };
+            } else if (username === 'student' && password === 'student') {
+                currentUser = { name: 'Student User', role: 'Student', type: 'student' };
+            } else {
+                alert('Invalid credentials!');
+                return;
+            }
+
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('appContainer').classList.add('active');
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userRole').textContent = currentUser.role;
+            
+            loadNavigation();
+            loadDashboard();
+        }
+
+        // Logout Function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                currentUser = null;
+                document.getElementById('appContainer').classList.remove('active');
+                document.getElementById('loginScreen').style.display = 'flex';
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+            }
+        }
+
+        // Load Navigation Based on Role
+        function loadNavigation() {
+            const navContent = document.getElementById('navContent');
+            let navButtons = '';
+
+            if (currentUser.type === 'admin') {
+                navButtons = `
+                    <button class="nav-btn active" onclick="switchTab('dashboard', this)">
+                        <i class="fas fa-chart-line"></i> Dashboard
+                    </button>
+                    <button class="nav-btn" onclick="switchTab('instruments', this)">
+                        <i class="fas fa-microscope"></i> Manage Instruments
+                    </button>
+                    <button class="nav-btn" onclick="switchTab('requests', this)">
+                        <i class="fas fa-clipboard-list"></i> Student Requests
+                    </button>
+                    <button class="nav-btn" onclick="switchTab('maintenance', this)">
+                        <i class="fas fa-wrench"></i> Maintenance
+                    </button>
+                    <button class="nav-btn" onclick="switchTab('reports', this)">
+                        <i class="fas fa-file-alt"></i> Reports
+                    </button>
+                `;
+            } else if (currentUser.type === 'staff') {
+                navButtons = `
+                    <button class="nav-btn active" onclick="switchTab('dashboard', this)">
+                        <i class="fas fa-chart-line"></i> Dashboard
+                    </button>
+                    <button class="nav-btn" onclick="switchTab('requests', this)">
+                        <i class="fas fa-clipboard-list"></i> Manage Requests
+                    </button>
+                    <button class="nav-btn" onclick="switchTab('assign', this)">
+                        <i class="fas fa-hand-holding"></i> Assign Instruments
+                    </button>
+                    <button class="nav-btn" onclick="switchTab('maintenance', this)">
+                        <i class="fas fa-wrench"></i> Maintenance
+                    </button>
+                `;
+            } else if (currentUser.type === 'student') {
+                navButtons = `
+                    <button class="nav-btn active" onclick="switchTab('dashboard', this)">
+                        <i class="fas fa-home"></i> My Dashboard
+                    </button>
+                    <button class="nav-btn" onclick="switchTab('request', this)">
+                        <i class="fas fa-plus-circle"></i> Request Instrument
+                    </button>
+                    <button class="nav-btn" onclick="switchTab('myRequests', this)">
+                        <i class="fas fa-list"></i> My Requests
+                    </button>
+                    <button class="nav-btn" onclick="switchTab('borrowed', this)">
+                        <i class="fas fa-box"></i> Borrowed Items
+                    </button>
+                `;
+            }
+
+            navContent.innerHTML = navButtons;
+        }
+
+        // Switch Tab Function
+        function switchTab(tab, btnEl) {
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => btn.classList.remove('active'));
+            if (btnEl && btnEl.classList) {
+                btnEl.classList.add('active');
+            }
+ 
+             if (tab === 'dashboard') loadDashboard();
+             else if (tab === 'instruments') loadInstruments();
+             else if (tab === 'requests') loadRequests();
+             else if (tab === 'maintenance') loadMaintenance();
+             else if (tab === 'reports') loadReports();
+             else if (tab === 'assign') loadAssign();
+             else if (tab === 'request') loadRequestForm();
+             else if (tab === 'myRequests') loadMyRequests();
+             else if (tab === 'borrowed') loadBorrowed();
+         }
+ 
+         // Load Dashboard
+         function loadDashboard() {
+             const totalInst = instruments.reduce((sum, i) => sum + i.quantity, 0);
+             const availableInst = instruments.reduce((sum, i) => sum + i.available, 0);
+             const inUse = totalInst - availableInst;
+             const pendingReq = requests.filter(r => r.status === 'Pending').length;
+ 
+             let content = '';
+ 
+             if (currentUser.type === 'admin' || currentUser.type === 'staff') {
+                content = `
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h2>Dashboard Overview</h2>
+                            <p>Real-time inventory monitoring</p>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card blue">
+                            <div class="stat-header">
+                                <i class="fas fa-microscope stat-icon"></i>
+                            </div>
+                            <p class="stat-label">Total Instruments</p>
+                            <p class="stat-value">${totalInst}</p>
+                        </div>
+
+                        <div class="stat-card green">
+                            <div class="stat-header">
+                                <i class="fas fa-check-circle stat-icon"></i>
+                            </div>
+                            <p class="stat-label">Available Units</p>
+                            <p class="stat-value">${availableInst}</p>
+                        </div>
+
+                        <div class="stat-card purple">
+                            <div class="stat-header">
+                                <i class="fas fa-hourglass-half stat-icon"></i>
+                            </div>
+                            <p class="stat-label">In Use</p>
+                            <p class="stat-value">${inUse}</p>
+                        </div>
+
+                        <div class="stat-card orange">
+                            <div class="stat-header">
+                                <i class="fas fa-clipboard-list stat-icon"></i>
+                            </div>
+                            <p class="stat-label">Pending Requests</p>
+                            <p class="stat-value">${pendingReq}</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <h3>Recent Requests</h3>
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Instrument</th>
+                                        <th>Request Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${requests.slice(0, 5).map(req => `
+                                        <tr>
+                                            <td><strong>${req.studentName}</strong><br><small>${req.studentId}</small></td>
+                                            <td>${req.instrument}</td>
+                                            <td>${req.requestDate}</td>
+                                            <td><span class="badge badge-${req.status.toLowerCase().replace(/\s+/g,'-')}">${req.status}</span></td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            } else if (currentUser.type === 'student') {
+                const myRequests = requests.filter(r => r.studentName === currentUser.name);
+                // Approved = approved but not yet handed out; Borrowed = handed out to student
+                const myBorrowed = requests.filter(r => r.studentName === currentUser.name && r.status === 'Borrowed');
+                
+                content = `
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h2>Welcome, ${currentUser.name}!</h2>
+                            <p>Track your instrument requests and borrowings</p>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card blue">
+                            <div class="stat-header">
+                                <i class="fas fa-clipboard-list stat-icon"></i>
+                            </div>
+                            <p class="stat-label">Total Requests</p>
+                            <p class="stat-value">${myRequests.length}</p>
+                        </div>
+
+                        <div class="stat-card orange">
+                            <div class="stat-header">
+                                <i class="fas fa-clock stat-icon"></i>
+                            </div>
+                            <p class="stat-label">Pending</p>
+                            <p class="stat-value">${myRequests.filter(r => r.status === 'Pending').length}</p>
+                        </div>
+
+                        <div class="stat-card green">
+                            <div class="stat-header">
+                                <i class="fas fa-check-circle stat-icon"></i>
+                            </div>
+                            <p class="stat-label">Approved</p>
+                            <p class="stat-value">${myRequests.filter(r => r.status === 'Approved').length}</p>
+                        </div>
+
+                        <div class="stat-card purple">
+                            <div class="stat-header">
+                                <i class="fas fa-box stat-icon"></i>
+                            </div>
+                            <p class="stat-label">Currently Borrowed</p>
+                            <p class="stat-value">${myBorrowed.length}</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <h3>Available Instruments</h3>
+                            </div>
+                            <button class="btn btn-primary" onclick="openRequestModal()">
+                                <i class="fas fa-plus"></i> Request Instrument
+                            </button>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Instrument</th>
+                                        <th>Category</th>
+                                        <th>Available</th>
+                                        <th>Location</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${instruments.filter(i => i.available > 0).map(inst => `
+                                        <tr>
+                                            <td><strong>${inst.name}</strong></td>
+                                            <td><span class="badge badge-in-use">${inst.category}</span></td>
+                                            <td><strong style="color: #10b981;">${inst.available}/${inst.quantity}</strong></td>
+                                            <td>${inst.location}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            }
+
+            document.getElementById('mainContent').innerHTML = content;
+        }
+
+        // Load Instruments (Admin Only)
+        function loadInstruments() {
+            const content = `
+                <div class="page-header">
+                    <div class="page-title">
+                        <h2>Manage Instruments</h2>
+                        <p>Add, edit, or remove laboratory instruments</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openInstrumentModal()">
+                        <i class="fas fa-plus"></i> Add Instrument
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="search-bar">
+                        <div class="search-input-group">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInstrument" placeholder="Search instruments..." onkeyup="filterInstruments()">
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Instrument</th>
+                                    <th>Category</th>
+                                    <th>Quantity</th>
+                                    <th>Available</th>
+                                    <th>Status</th>
+                                    <th>Condition</th>
+                                    <th>Location</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="instrumentTableBody">
+                                ${renderInstrumentTable()}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+            document.getElementById('mainContent').innerHTML = content;
+        }
+
+        function renderInstrumentTable() {
+            return instruments.map(inst => `
+                <tr>
+                    <td><strong>${inst.name}</strong><br><small>ID: #${inst.id}</small></td>
+                    <td><span class="badge badge-in-use">${inst.category}</span></td>
+                    <td><strong>${inst.quantity}</strong></td>
+                    <td><strong style="color: #10b981;">${inst.available}</strong></td>
+                    <td><span class="badge badge-${inst.status.replace(/\s+/g,'-').toLowerCase()}">${inst.status}</span></td>
+                    <td><span class="badge badge-${inst.condition === 'Excellent' || inst.condition === 'Good' ? 'available' : 'maintenance'}">${inst.condition}</span></td>
+                    <td>${inst.location}</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="action-btn edit" onclick="editInstrument(${inst.id})" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn delete" onclick="deleteInstrument(${inst.id})" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Filter Instruments
+        function filterInstruments() {
+            const searchTerm = document.getElementById('searchInstrument').value.toLowerCase();
+            const filtered = instruments.filter(inst => 
+                inst.name.toLowerCase().includes(searchTerm) || 
+                inst.category.toLowerCase().includes(searchTerm) ||
+                inst.location.toLowerCase().includes(searchTerm)
+            );
+            
+            document.getElementById('instrumentTableBody').innerHTML = filtered.map(inst => `
+                <tr>
+                    <td><strong>${inst.name}</strong><br><small>ID: #${inst.id}</small></td>
+                    <td><span class="badge badge-in-use">${inst.category}</span></td>
+                    <td><strong>${inst.quantity}</strong></td>
+                    <td><strong style="color: #10b981;">${inst.available}</strong></td>
+                    <td><span class="badge badge-${inst.status.replace(/\s+/g,'-').toLowerCase()}">${inst.status}</span></td>
+                    <td><span class="badge badge-${inst.condition === 'Excellent' || inst.condition === 'Good' ? 'available' : 'maintenance'}">${inst.condition}</span></td>
+                    <td>${inst.location}</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="action-btn edit" onclick="editInstrument(${inst.id})"><i class="fas fa-edit"></i></button>
+                            <button class="action-btn delete" onclick="deleteInstrument(${inst.id})"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Load Requests (Admin/Staff)
+        function loadRequests() {
+            const content = `
+                <div class="page-header">
+                    <div class="page-title">
+                        <h2>${currentUser.type === 'admin' ? 'Student Requests' : 'Manage Requests'}</h2>
+                        <p>Approve or reject instrument requests</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Student ID</th>
+                                    <th>Instrument</th>
+                                    <th>Purpose</th>
+                                    <th>Request Date</th>
+                                    <th>Return Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${requests.map(req => `
+                                    <tr>
+                                        <td><strong>${req.studentName}</strong></td>
+                                        <td>${req.studentId}</td>
+                                        <td>${req.instrument}</td>
+                                        <td>${req.purpose}</td>
+                                        <td>${req.requestDate}</td>
+                                        <td>${req.returnDate}</td>
+                                        <td><span class="badge badge-${req.status.replace(/\s+/g,'-').toLowerCase()}">${req.status}</span></td>
+                                        <td>
+                                            ${req.status === 'Pending' ? `
+                                                <div class="action-btns">
+                                                    <button class="action-btn approve" onclick="approveRequest(${req.id})">
+                                                        <i class="fas fa-check"></i> Approve
+                                                    </button>
+                                                    <button class="action-btn reject" onclick="rejectRequest(${req.id})">
+                                                        <i class="fas fa-times"></i> Reject
+                                                    </button>
+                                                </div>
+                                            ` : `<span class="badge badge-${req.status.replace(/\s+/g,'-').toLowerCase()}">${req.status}</span>`}
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+            document.getElementById('mainContent').innerHTML = content;
+        }
+
+        // Load Assign Instruments (Staff)
+        function loadAssign() {
+            const approvedRequests = requests.filter(r => r.status === 'Approved');
+            
+            const content = `
+                <div class="page-header">
+                    <div class="page-title">
+                        <h2>Assign Instruments</h2>
+                        <p>Hand out approved instruments to students</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    ${approvedRequests.length > 0 ? `
+                        ${approvedRequests.map(req => `
+                            <div class="request-card">
+                                <div class="request-header">
+                                    <div>
+                                        <div class="request-title">${req.instrument}</div>
+                                        <p class="request-details">
+                                            <strong>Student:</strong> ${req.studentName} (${req.studentId})<br>
+                                            <strong>Purpose:</strong> ${req.purpose}<br>
+                                            <strong>Return Date:</strong> ${req.returnDate}
+                                        </p>
+                                    </div>
+                                    <button class="btn btn-success" onclick="assignInstrument(${req.id})">
+                                        <i class="fas fa-hand-holding"></i> Hand Out
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    ` : `
+                        <div class="alert-box alert-info">
+                            <i class="fas fa-info-circle"></i>
+                            <p>No approved requests pending assignment.</p>
+                        </div>
+                    `}
+                </div>
+            `;
+            document.getElementById('mainContent').innerHTML = content;
+        }
+
+        // Load Maintenance
+        function loadMaintenance() {
+            const content = `
+                <div class="page-header">
+                    <div class="page-title">
+                        <h2>Maintenance Records</h2>
+                        <p>Track all maintenance activities</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Instrument</th>
+                                    <th>Type</th>
+                                    <th>Technician</th>
+                                    <th>Status</th>
+                                    <th>Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${maintenanceRecords.map(record => {
+                                    const inst = instruments.find(i => i.id === record.instrumentId);
+                                    return `
+                                        <tr>
+                                            <td><strong>${record.date}</strong></td>
+                                            <td>${inst?.name || 'N/A'}<br><small>${inst?.location || ''}</small></td>
+                                            <td><span class="badge badge-in-use">${record.type}</span></td>
+                                            <td>${record.technician}</td>
+                                            <td><span class="badge badge-${record.status === 'Completed' ? 'approved' : 'pending'}">${record.status}</span></td>
+                                            <td>${record.notes}</td>
+                                        </tr>
+                                    `;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+            document.getElementById('mainContent').innerHTML = content;
+        }
+
+        // Load Reports (Admin)
+        function loadReports() {
+            const totalInst = instruments.reduce((sum, i) => sum + i.quantity, 0);
+            const availableInst = instruments.reduce((sum, i) => sum + i.available, 0);
+            
+            const content = `
+                <div class="page-header">
+                    <div class="page-title">
+                        <h2>Reports & Analytics</h2>
+                        <p>Generate comprehensive reports</p>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+                    <div class="card" style="cursor: pointer;" onclick="alert('Generating Inventory Report...')">
+                        <div style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); padding: 20px; border-radius: 12px; color: white; margin-bottom: 16px;">
+                            <i class="fas fa-file-alt" style="font-size: 40px; margin-bottom: 12px;"></i>
+                            <h3 style="margin: 0;">Inventory Report</h3>
+                        </div>
+                        <p style="color: #666; font-size: 14px;">Complete list of all instruments with current status</p>
+                    </div>
+
+                    <div class="card" style="cursor: pointer;" onclick="alert('Generating Maintenance Report...')">
+                        <div style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); padding: 20px; border-radius: 12px; color: white; margin-bottom: 16px;">
+                            <i class="fas fa-wrench" style="font-size: 40px; margin-bottom: 12px;"></i>
+                            <h3 style="margin: 0;">Maintenance Report</h3>
+                        </div>
+                        <p style="color: #666; font-size: 14px;">History of all maintenance activities and schedules</p>
+                    </div>
+
+                    <div class="card" style="cursor: pointer;" onclick="alert('Generating Usage Report...')">
+                        <div style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); padding: 20px; border-radius: 12px; color: white; margin-bottom: 16px;">
+                            <i class="fas fa-chart-bar" style="font-size: 40px; margin-bottom: 12px;"></i>
+                            <h3 style="margin: 0;">Usage Report</h3>
+                        </div>
+                        <p style="color: #666; font-size: 14px;">Instrument usage statistics and trends</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h3>Summary Statistics</h3>
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                        <div style="text-align: center; padding: 20px; background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border-radius: 12px;">
+                            <p style="font-size: 36px; font-weight: bold; color: #1e40af; margin: 0;">${instruments.length}</p>
+                            <p style="font-size: 14px; color: #1e40af; font-weight: 600; margin: 8px 0 0 0;">Instrument Types</p>
+                        </div>
+                        <div style="text-align: center; padding: 20px; background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); border-radius: 12px;">
+                            <p style="font-size: 36px; font-weight: bold; color: #065f46; margin: 0;">${totalInst}</p>
+                            <p style="font-size: 14px; color: #065f46; font-weight: 600; margin: 8px 0 0 0;">Total Units</p>
+                        </div>
+                        <div style="text-align: center; padding: 20px; background: linear-gradient(135deg, #e9d5ff 0%, #d8b4fe 100%); border-radius: 12px;">
+                            <p style="font-size: 36px; font-weight: bold; color: #6b21a8; margin: 0;">${availableInst}</p>
+                            <p style="font-size: 14px; color: #6b21a8; font-weight: 600; margin: 8px 0 0 0;">Available</p>
+                        </div>
+                        <div style="text-align: center; padding: 20px; background: linear-gradient(135deg, #fed7aa 0%, #fdba74 100%); border-radius: 12px;">
+                            <p style="font-size: 36px; font-weight: bold; color: #92400e; margin: 0;">${maintenanceRecords.length}</p>
+                            <p style="font-size: 14px; color: #92400e; font-weight: 600; margin: 8px 0 0 0;">Maintenance Records</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('mainContent').innerHTML = content;
+        }
+
+        // Load Request Form (Student)
+        function loadRequestForm() {
+            openRequestModal();
+        }
+
+        // Load My Requests (Student)
+        function loadMyRequests() {
+            const myRequests = requests.filter(r => r.studentName === currentUser.name);
+            
+            const content = `
+                <div class="page-header">
+                    <div class="page-title">
+                        <h2>My Requests</h2>
+                        <p>Track your instrument requests</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    ${myRequests.length > 0 ? `
+                        ${myRequests.map(req => `
+                            <div class="request-card">
+                                <div class="request-header">
+                                    <div class="request-title">${req.instrument}</div>
+                                    <span class="badge badge-${req.status.replace(/\s+/g,'-').toLowerCase()}">${req.status}</span>
+                                </div>
+                                <p class="request-details">
+                                    <strong>Purpose:</strong> ${req.purpose}<br>
+                                    <strong>Request Date:</strong> ${req.requestDate}<br>
+                                    <strong>Expected Return:</strong> ${req.returnDate}
+                                </p>
+                            </div>
+                        `).join('')}
+                    ` : `
+                        <div class="alert-box alert-info">
+                            <i class="fas fa-info-circle"></i>
+                            <p>You haven't made any requests yet. Click "Request Instrument" to get started!</p>
+                        </div>
+                    `}
+                </div>
+            `;
+            document.getElementById('mainContent').innerHTML = content;
+        }
+
+        // Load Borrowed Items (Student)
+        function loadBorrowed() {
+            const borrowed = requests.filter(r => r.studentName === currentUser.name && r.status === 'Borrowed');
+            
+            const content = `
+                <div class="page-header">
+                    <div class="page-title">
+                        <h2>Borrowed Items</h2>
+                        <p>Currently borrowed instruments</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    ${borrowed.length > 0 ? `
+                        ${borrowed.map(req => `
+                            <div class="request-card" style="border-color: #10b981;">
+                                <div class="request-header">
+                                    <div class="request-title">${req.instrument}</div>
+                                    <span class="badge badge-approved">Borrowed</span>
+                                </div>
+                                <p class="request-details">
+                                    <strong>Purpose:</strong> ${req.purpose}<br>
+                                    <strong>Borrowed On:</strong> ${req.requestDate}<br>
+                                    <strong>Return By:</strong> ${req.returnDate}
+                                </p>
+                                <div style="margin-top: 16px;">
+                                    <div class="alert-box alert-warning">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                        <p>Please return the item by the expected return date.</p>
+                                    </div>
+                                    <button class="btn btn-warning" onclick="returnItem(${req.id})"><i class="fas fa-undo"></i> Mark as Returned</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    ` : `
+                        <div class="alert-box alert-info">
+                            <i class="fas fa-info-circle"></i>
+                            <p>You have no borrowed items.</p>
+                        </div>
+                    `}
+                </div>
+            `;
+            document.getElementById('mainContent').innerHTML = content;
+        }
+ 
+        // -- Utility & Action Functions (modals, CRUD, requests) --
+function closeModal(id) {
+    document.getElementById(id).classList.remove('active');
+    currentEditId = null;
+}
+
+function openInstrumentModal(editId) {
+    currentEditId = null;
+    document.getElementById('modalTitle').textContent = 'Add New Instrument';
+    document.getElementById('instrumentForm').reset();
+    if (typeof editId === 'number') {
+        const inst = instruments.find(i => i.id === editId);
+        if (inst) {
+            currentEditId = editId;
+            document.getElementById('modalTitle').textContent = 'Edit Instrument';
+            document.getElementById('instName').value = inst.name;
+            document.getElementById('instCategory').value = inst.category;
+            document.getElementById('instQuantity').value = inst.quantity;
+            document.getElementById('instAvailable').value = inst.available;
+            document.getElementById('instStatus').value = inst.status;
+            document.getElementById('instCondition').value = inst.condition;
+            document.getElementById('instLocation').value = inst.location;
+            document.getElementById('instLastMaintenance').value = inst.lastMaintenance;
+        }
+    }
+    document.getElementById('instrumentModal').classList.add('active');
+}
+
+function saveInstrument() {
+    const name = document.getElementById('instName').value.trim();
+    const category = document.getElementById('instCategory').value.trim();
+    const quantity = parseInt(document.getElementById('instQuantity').value, 10) || 0;
+    const available = parseInt(document.getElementById('instAvailable').value, 10) || 0;
+    const status = document.getElementById('instStatus').value;
+    const condition = document.getElementById('instCondition').value;
+    const location = document.getElementById('instLocation').value.trim();
+    const lastMaintenance = document.getElementById('instLastMaintenance').value;
+
+    if (!name || !category) {
+        alert('Name and Category are required.');
+        return;
+    }
+
+    if (currentEditId) {
+        const inst = instruments.find(i => i.id === currentEditId);
+        if (inst) {
+            inst.name = name;
+            inst.category = category;
+            inst.quantity = quantity;
+            inst.available = available;
+            inst.status = status;
+            inst.condition = condition;
+            inst.location = location;
+            inst.lastMaintenance = lastMaintenance;
+        }
+        alert('Instrument updated.');
+    } else {
+        const newId = instruments.length ? Math.max(...instruments.map(i => i.id)) + 1 : 1;
+        instruments.push({
+            id: newId,
+            name,
+            category,
+            quantity,
+            available,
+            status,
+            condition,
+            location,
+            lastMaintenance
+        });
+        alert('Instrument added.');
+    }
+
+    closeModal('instrumentModal');
+    // Reload appropriate view
+    if (currentUser.type === 'admin') loadInstruments();
+    else loadDashboard();
+}
+
+function editInstrument(id) {
+    openInstrumentModal(id);
+}
+
+function deleteInstrument(id) {
+    if (!confirm('Delete this instrument?')) return;
+    instruments = instruments.filter(i => i.id !== id);
+    if (currentUser.type === 'admin') loadInstruments();
+    else loadDashboard();
+}
+
+function openRequestModal() {
+    if (!currentUser) { alert('Please login first.'); return; }
+    populateRequestSelect();
+    document.getElementById('requestForm').reset();
+    document.getElementById('requestModal').classList.add('active');
+}
+
+function populateRequestSelect() {
+    const sel = document.getElementById('reqInstrument');
+    sel.innerHTML = '<option value="">-- Choose an instrument --</option>';
+    instruments.filter(i => i.available > 0).forEach(i => {
+        const opt = document.createElement('option');
+        opt.value = i.name;
+        opt.textContent = `${i.name} (${i.available}/${i.quantity})`;
+        sel.appendChild(opt);
+    });
+}
+
+function submitRequest() {
+    const instrument = document.getElementById('reqInstrument').value;
+    const purpose = document.getElementById('reqPurpose').value.trim();
+    const returnDate = document.getElementById('reqReturnDate').value;
+    if (!instrument || !purpose || !returnDate) {
+        alert('Please fill out all required fields.');
+        return;
+    }
+    const newId = requests.length ? Math.max(...requests.map(r => r.id)) + 1 : 1;
+    const studentName = currentUser.name || 'Unknown Student';
+    const studentId = currentUser.type === 'student' ? (currentUser.studentId || 'N/A') : 'N/A';
+    const today = new Date().toISOString().slice(0,10);
+    requests.push({
+        id: newId,
+        studentName,
+        studentId,
+        instrument,
+        purpose,
+        requestDate: today,
+        returnDate,
+        status: 'Pending'
+    });
+    alert('Request submitted.');
+    closeModal('requestModal');
+    loadDashboard();
+}
+
+function approveRequest(id) {
+    const req = requests.find(r => r.id === id);
+    if (!req) return;
+    if (req.status !== 'Pending') { alert('Request is not pending.'); return; }
+    const inst = instruments.find(i => i.name === req.instrument);
+    if (!inst || inst.available <= 0) {
+        alert('Instrument not available.');
+        return;
+    }
+    inst.available = Math.max(0, inst.available - 1);
+    req.status = 'Approved';
+    alert('Request approved.');
+    loadRequests();
+}
+
+function rejectRequest(id) {
+    const req = requests.find(r => r.id === id);
+    if (!req) return;
+    if (!confirm('Reject this request?')) return;
+    req.status = 'Rejected';
+    alert('Request rejected.');
+    loadRequests();
+}
+
+function assignInstrument(id) {
+    const req = requests.find(r => r.id === id);
+    if (!req) return;
+    if (req.status !== 'Approved') { alert('Only approved requests can be handed out.'); return; }
+    // Mark as handed out / borrowed
+    req.status = 'Borrowed';
+    alert('Instrument handed out to student.');
+    loadAssign();
+}
+
+function returnItem(id) {
+    const req = requests.find(r => r.id === id);
+    if (!req) return;
+    if (!confirm('Mark this item as returned?')) return;
+    // mark returned and restore instrument availability
+    req.status = 'Returned';
+    const inst = instruments.find(i => i.name === req.instrument);
+    if (inst) inst.available = Math.min(inst.quantity, inst.available + 1);
+    alert('Item marked as returned.');
+    loadBorrowed();
+}
+     </script>
+ </body>
+ </html>
